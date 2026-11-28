@@ -160,3 +160,20 @@ footer span:last-child { color: #e8cbb9; }
   .gratitude-item:hover { padding-left: .3rem; padding-right: .3rem; background: transparent; }
   .gratitude-item:hover .item-mark { transform: none; }
 }
+/* Keep all first-screen content inside the iPhone layout viewport. */
+@media (max-width: 520px) {
+  main, .hero, .hero-copy { width: 100%; min-width: 0; max-width: 100%; }
+  .hero { justify-items: center; }
+  .hero-copy { padding-inline: 0; }
+  .hero-copy h1 {
+    max-width: 100%;
+    font-size: clamp(2.1rem, 9.8vw, 3.05rem);
+    letter-spacing: -.055em;
+    line-height: 1.08;
+    overflow-wrap: normal;
+  }
+  .intro { width: 100%; max-width: 100%; font-size: clamp(.88rem, 3.9vw, .95rem); }
+  .hero-photo { max-width: 100%; }
+  .thanks-content, .gratitude-heading, .gratitude-list, .wishes-inner, .letter-card, .video-heading { min-width: 0; max-width: 100%; }
+  .section-kicker { flex-wrap: wrap; }
+}

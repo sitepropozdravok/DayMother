@@ -1,3 +1,11 @@
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+window.addEventListener("pageshow", () => {
+  if (!window.location.hash) {
+    window.scrollTo(0, 0);
+    requestAnimationFrame(() => window.scrollTo(0, 0));
+  }
+});
+
 const revealItems = document.querySelectorAll(".reveal");
 
 if ("IntersectionObserver" in window) {
@@ -19,11 +27,15 @@ const videoFrame = document.querySelector(".video-frame");
 const playButton = document.querySelector(".play-button");
 
 playButton?.addEventListener("click", async () => {
+  if (!video) return;
   if (video.paused) {
+    if (video.ended) video.currentTime = 0;
+    videoFrame.classList.add("is-playing");
+    videoFrame.classList.remove("is-paused");
     try {
-      if (video.ended) video.currentTime = 0;
       await video.play();
     } catch {
+      videoFrame.classList.remove("is-playing");
       videoFrame.classList.add("is-paused");
     }
   } else {
@@ -39,6 +51,7 @@ video?.addEventListener("play", () => {
 });
 
 video?.addEventListener("error", () => {
+  videoFrame.classList.remove("is-playing");
   videoFrame.classList.add("video-error");
   playButton.querySelector(".play-label").textContent = "Видео не удалось открыть";
 });
