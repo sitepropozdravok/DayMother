@@ -1,0 +1,61 @@
+const revealItems = document.querySelectorAll(".reveal");
+
+if ("IntersectionObserver" in window) {
+  const observer = new IntersectionObserver((entries, currentObserver) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        currentObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.14, rootMargin: "0px 0px -35px 0px" });
+  revealItems.forEach((item) => observer.observe(item));
+} else {
+  revealItems.forEach((item) => item.classList.add("is-visible"));
+}
+
+const video = document.querySelector("#greeting-video");
+const videoFrame = document.querySelector(".video-frame");
+const playButton = document.querySelector(".play-button");
+
+playButton?.addEventListener("click", async () => {
+  if (video.paused) {
+    try {
+      if (video.ended) video.currentTime = 0;
+      await video.play();
+    } catch {
+      videoFrame.classList.add("is-paused");
+    }
+  } else {
+    video.pause();
+  }
+});
+
+video?.addEventListener("play", () => {
+  videoFrame.classList.add("is-playing");
+  videoFrame.classList.remove("is-paused");
+  playButton.setAttribute("aria-label", "Пауза");
+  playButton.querySelector(".play-icon").textContent = "Ⅱ";
+});
+
+video?.addEventListener("error", () => {
+  videoFrame.classList.add("video-error");
+  playButton.querySelector(".play-label").textContent = "Видео не удалось открыть";
+});
+
+video?.addEventListener("ended", () => {
+  videoFrame.classList.remove("is-playing");
+  videoFrame.classList.remove("is-paused");
+  playButton.setAttribute("aria-label", "Воспроизвести поздравление ещё раз");
+  playButton.querySelector(".play-label").textContent = "Воспроизвести ещё раз";
+  playButton.querySelector(".play-icon").textContent = "▶";
+});
+
+video?.addEventListener("pause", () => {
+  if (!video.ended) {
+    videoFrame.classList.remove("is-playing");
+    videoFrame.classList.add("is-paused");
+    playButton.setAttribute("aria-label", "Продолжить воспроизведение");
+    playButton.querySelector(".play-icon").textContent = "▶";
+  }
+});
