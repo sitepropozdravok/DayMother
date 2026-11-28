@@ -177,3 +177,19 @@ footer span:last-child { color: #e8cbb9; }
   .thanks-content, .gratitude-heading, .gratitude-list, .wishes-inner, .letter-card, .video-heading { min-width: 0; max-width: 100%; }
   .section-kicker { flex-wrap: wrap; }
 }
+/* Final iPhone viewport guard: prevent the hero heading from widening the page. */
+@media (max-width: 520px) {
+  html, body, main { max-width: 100%; overflow-x: clip; }
+  .hero { grid-template-columns: minmax(0, 1fr); }
+  .hero-copy { width: 100%; min-width: 0; }
+  .hero-copy h1 {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    font-size: clamp(1.9rem, 8.3vw, 2.55rem);
+    letter-spacing: -.06em;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .intro { width: 100%; min-width: 0; max-width: 24rem; margin-inline: auto; overflow-wrap: anywhere; }
+}
