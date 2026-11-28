@@ -3,7 +3,31 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <script>if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; window.addEventListener('pageshow', () => { if (!location.hash) window.scrollTo(0, 0); });</script>
+    <script>
+      if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+      history.replaceState(null, "", `${location.pathname}${location.search}#top`);
+      let userStartedScrolling = false;
+      window.addEventListener("touchstart", () => { userStartedScrolling = true; }, { once: true, passive: true });
+      window.addEventListener("wheel", () => { userStartedScrolling = true; }, { once: true, passive: true });
+      const forceStart = () => {
+        if (userStartedScrolling) return;
+        const root = document.documentElement;
+        const previousBehavior = root.style.scrollBehavior;
+        root.style.scrollBehavior = "auto";
+        window.scrollTo(0, 0);
+        root.scrollTop = 0;
+        if (document.body) document.body.scrollTop = 0;
+        document.getElementById("top")?.scrollIntoView({ block: "start", behavior: "auto" });
+        root.style.scrollBehavior = previousBehavior;
+        requestAnimationFrame(() => window.scrollTo(0, 0));
+        [100, 400, 1000, 2000].forEach((delay) => setTimeout(() => {
+          if (!userStartedScrolling) window.scrollTo(0, 0);
+        }, delay));
+      };
+      window.addEventListener("DOMContentLoaded", forceStart);
+      window.addEventListener("load", forceStart);
+      window.addEventListener("pageshow", forceStart);
+    </script>
     <meta name="theme-color" content="#f4f1e8" />
     <meta name="description" content="Мамочка, с Днём матери! Этот сайт — о моей любви и благодарности тебе." />
     <title>Мамочке — с любовью</title>

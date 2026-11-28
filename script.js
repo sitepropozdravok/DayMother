@@ -1,18 +1,3 @@
-if ("scrollRestoration" in history) history.scrollRestoration = "manual";
-let userStartedScrolling = false;
-window.addEventListener("touchstart", () => { userStartedScrolling = true; }, { once: true, passive: true });
-window.addEventListener("wheel", () => { userStartedScrolling = true; }, { once: true, passive: true });
-const returnToTopOnOpen = () => {
-  if (window.location.hash) return;
-  window.scrollTo(0, 0);
-  requestAnimationFrame(() => window.scrollTo(0, 0));
-  [100, 350, 800].forEach((delay) => setTimeout(() => {
-    if (window.scrollY > 0 && !window.location.hash) window.scrollTo(0, 0);
-  }, delay));
-};
-window.addEventListener("pageshow", returnToTopOnOpen);
-window.addEventListener("load", returnToTopOnOpen);
-
 const revealItems = document.querySelectorAll(".reveal");
 
 if ("IntersectionObserver" in window) {
