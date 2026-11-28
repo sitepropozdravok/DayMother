@@ -34,8 +34,8 @@ playButton?.addEventListener("click", async () => {
 video?.addEventListener("play", () => {
   videoFrame.classList.add("is-playing");
   videoFrame.classList.remove("is-paused");
-  playButton.setAttribute("aria-label", "Пауза");
-  playButton.querySelector(".play-icon").textContent = "Ⅱ";
+  playButton.setAttribute("aria-label", "Видео воспроизводится");
+  playButton.querySelector(".play-icon").textContent = "▶";
 });
 
 video?.addEventListener("error", () => {
@@ -46,8 +46,8 @@ video?.addEventListener("error", () => {
 video?.addEventListener("ended", () => {
   videoFrame.classList.remove("is-playing");
   videoFrame.classList.remove("is-paused");
-  playButton.setAttribute("aria-label", "Воспроизвести поздравление ещё раз");
-  playButton.querySelector(".play-label").textContent = "Воспроизвести ещё раз";
+  playButton.setAttribute("aria-label", "Воспроизвести видео заново");
+  playButton.querySelector(".play-label").textContent = "Воспроизвести заново";
   playButton.querySelector(".play-icon").textContent = "▶";
 });
 
@@ -56,6 +56,7 @@ video?.addEventListener("pause", () => {
     videoFrame.classList.remove("is-playing");
     videoFrame.classList.add("is-paused");
     playButton.setAttribute("aria-label", "Продолжить воспроизведение");
+    playButton.querySelector(".play-label").textContent = "Продолжить";
     playButton.querySelector(".play-icon").textContent = "▶";
   }
 });
